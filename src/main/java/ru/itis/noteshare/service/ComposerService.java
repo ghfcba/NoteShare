@@ -24,24 +24,18 @@ public class ComposerService {
         return composerDao.getCompByFullName(fullname);
     }
 
-    public String compNameUpqrade(String fullName){
-        String[] splitName = fullName.split(" ");
-        for(String str : splitName){
-            str = str.substring(0,1).toUpperCase()+str.substring(1);
+    public String compNameUpgrade(String fullName) {
+        if (fullName == null) {
+            return null;
         }
-        String string = "";
-        for(String s:splitName){
-            string += s + " ";
-        }
-        string.strip();
-        return string;
+        return fullName.trim().replaceAll("\\s+", " ");
     }
 
     public boolean saveComposer(ComposerModel composer){
         if((checkComposer(composer))){
             return false;
         }
-        String fullName = compNameUpqrade(composer.getFullName());
+        String fullName = compNameUpgrade(composer.getFullName());
         composer.setFullName(fullName);
 
         System.out.println(composer);
