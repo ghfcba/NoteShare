@@ -34,19 +34,38 @@ public class UploadServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        req.setCharacterEncoding("UTF-8");
+
         HttpSession session = req.getSession();
         UserModel userModel = (UserModel) session.getAttribute("user");
 
-        scoreUploadService.upload(
-                userModel,
-                req.getParameter("title"),
-                req.getParameter("diff"),
-                req.getParameter("composerName"),
-                req.getParameterValues("genre"),
-                req.getPart("scoreFile")
-        );
+        String title = req.getParameter("title");
+        String difficulty = req.getParameter("diff");
+        String composerName = req.getParameter("composerName");
 
-        resp.sendRedirect(req.getContextPath() + "/score");
+        try {
+            scoreUploadService.upload(
+                    userModel,
+                    title,
+                    difficulty,
+                    composerName,
+                    req.getParameterValues("genre"),
+                    req.getPart("scoreFile")
+            );
+
+            resp.sendRedirect(req.getContextPath() + "/score");
+        } catch (ValidationException e) {
+            req.setAttribute("error", e.getMessage());
+            req.setAttribute("title", title);
+            req.setAttribute("composerName", composerName);
+            req.setAttribute("diff", difficulty);
+            req.setAttribute("genres", genreService.getAllGenres());
+            req.setAttribute("difficulties", Difficulity.values());
+
+            req.getRequestDispatcher("/jsp/upload.jsp").forward(req, resp);
+        }
     }
 }

@@ -98,8 +98,9 @@ public class AdminServlet extends HttpServlet {
             throw new ValidationException("Ноты с указанным ID не найдены");
         }
 
-        if (status.equals("rejected")) {
+        if (status == ModerationStatus.REJECTED) {
             scoreService.deleteScore(score);
+            return;
         }
 
         score.setModerationStatus(status.getValue());
