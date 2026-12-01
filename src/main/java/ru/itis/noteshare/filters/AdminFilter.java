@@ -25,7 +25,7 @@ public class AdminFilter extends HttpFilter {
         }
 
         if (user.getRole() == null || !user.getRole().equalsIgnoreCase("ADMIN")) {
-            res.sendError(403, "Ухади, это не для таких как ты епта");
+            res.sendError(403, "Ухади, это не для таких как ты!!! >_< ");
             return;
         }
 
